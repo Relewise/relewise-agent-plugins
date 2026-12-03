@@ -1,4 +1,4 @@
-# OpenAI Codex
+# ChatGPT & Codex
 
 ## Prepared listing
 
@@ -13,7 +13,9 @@ Use the detailed description, requirements, examples, and security text from the
 
 ## Installation and authentication copy
 
-Open **Plugins** in Codex or visit the [plugin directory on the web](https://chatgpt.com/plugins). Search for **Relewise**, open its listing, and select **+** to install it. Start a new chat and ask “Help me connect Relewise.” Follow the OAuth sign-in prompt to connect your My Relewise account.
+Open **Plugins** in the ChatGPT desktop app or visit the [plugin directory on the web](https://chatgpt.com/plugins). Search for **Relewise**, open its listing, and select **+** to install it.
+
+Start a new chat and ask “Help me connect Relewise.” In the desktop app, you can do this in Chat, Work, or Codex. Follow the OAuth sign-in prompt to connect your My Relewise account.
 
 For the bundled CLI or direct REST fallback, make a Personal Access Token available to `relewise-agent` as `RELEWISE_AGENT_GATEWAY_TOKEN` through a secure credential provider or persistent user/system environment variable. Never place the PAT in a prompt, command argument, repository file, or log.
 

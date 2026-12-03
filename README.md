@@ -35,9 +35,11 @@ After installing **Relewise Developer**, ask your coding agent for help implemen
 
 ## Install a Plugin
 
-### ChatGPT and OpenAI Codex
+### ChatGPT & Codex
 
-Open **Plugins** in your app or visit the [plugin directory on the web](https://chatgpt.com/plugins). Search for `Relewise`. Choose **Relewise** to work with your Datasets or **Relewise Developer** to build an integration. Select **+** on the plugin you want to install. You can install both.
+Open **Plugins** in the ChatGPT desktop app or visit the [plugin directory on the web](https://chatgpt.com/plugins). In the desktop app, you can use plugins in Chat, Work, or Codex.
+
+Search for `Relewise`. Choose **Relewise** to work with your Datasets or **Relewise Developer** to build an integration. Select **+** on the plugin you want to install. You can install both.
 
 To install from this repository in Codex, add `https://github.com/Relewise/relewise-agent-plugins.git` as a marketplace, use `main` as the Git ref, and leave **Sparse paths** empty. Then select the plugin from the Relewise marketplace.
 
