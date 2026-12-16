@@ -4,48 +4,18 @@
     "pageNumber": {
       "maximum": 2147483647,
       "minimum": 1,
-      "pattern": "^-?(?:0|[1-9]\\d*)$",
-      "anyOf": [
-        {
-          "type": "integer"
-        },
-        {
-          "type": "string"
-        },
-        {
-          "enum": [
-            null
-          ],
-          "nullable": true
-        }
-      ],
+      "type": "integer",
       "description": "One-based page number. Defaults to 1 when pagination is omitted or this property is null.",
       "format": "uint32",
-      "nullable": true,
-      "type": "integer"
+      "nullable": true
     },
     "pageSize": {
       "maximum": 100,
       "minimum": 0,
-      "pattern": "^-?(?:0|[1-9]\\d*)$",
-      "anyOf": [
-        {
-          "type": "integer"
-        },
-        {
-          "type": "string"
-        },
-        {
-          "enum": [
-            null
-          ],
-          "nullable": true
-        }
-      ],
+      "type": "integer",
       "description": "Maximum number of items returned per page: 0 for totals only, or 1 through 100 for records. Defaults to 50 when pagination is omitted or this property is null.",
       "format": "uint32",
-      "nullable": true,
-      "type": "integer"
+      "nullable": true
     }
   },
   "description": "Controls which one-based page of a collection is returned."

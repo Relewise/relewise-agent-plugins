@@ -1,6 +1,6 @@
 {
-  "toolCount": 72,
-  "coveredToolCount": 72,
+  "toolCount": 75,
+  "coveredToolCount": 75,
   "uncoveredToolCount": 0,
   "coveragePercent": 100,
   "tools": [
@@ -338,6 +338,16 @@
       ]
     },
     {
+      "name": "get_entity_counts",
+      "area": "Entities",
+      "relatedRestOperationIds": [
+        "EntitiesGetEntityCounts"
+      ],
+      "skills": [
+        "relewise/skills/relewise-entities"
+      ]
+    },
+    {
       "name": "get_job",
       "area": "Administration",
       "relatedRestOperationIds": [
@@ -462,6 +472,16 @@
       "area": "Triggers",
       "relatedRestOperationIds": [
         "TriggersGetConfiguration"
+      ],
+      "skills": [
+        "relewise/skills/relewise-triggers"
+      ]
+    },
+    {
+      "name": "get_trigger_log",
+      "area": "Triggers",
+      "relatedRestOperationIds": [
+        "TriggersGetLog"
       ],
       "skills": [
         "relewise/skills/relewise-triggers"
@@ -622,6 +642,16 @@
       "area": "Triggers",
       "relatedRestOperationIds": [
         "TriggersListConfigurations"
+      ],
+      "skills": [
+        "relewise/skills/relewise-triggers"
+      ]
+    },
+    {
+      "name": "list_trigger_logs",
+      "area": "Triggers",
+      "relatedRestOperationIds": [
+        "TriggersListLogs"
       ],
       "skills": [
         "relewise/skills/relewise-triggers"

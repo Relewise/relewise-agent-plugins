@@ -1,0 +1,44 @@
+{
+  "required": [
+    "id",
+    "configurationId",
+    "created",
+    "outcome",
+    "httpStatusCode",
+    "errorMessage"
+  ],
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "Execution Log ID for retrieving this run in the Dataset.",
+      "format": "int32"
+    },
+    "configurationId": {
+      "type": "string",
+      "description": "Configuration ID of the Trigger that fired.",
+      "format": "uuid"
+    },
+    "created": {
+      "type": "string",
+      "description": "UTC timestamp when the execution started.",
+      "format": "date-time"
+    },
+    "outcome": {
+      "type": "string",
+      "description": "succeeded for an HTTP 2xx response, failed for other finished executions, or unfinished when no finish time was recorded."
+    },
+    "httpStatusCode": {
+      "type": "integer",
+      "description": "HTTP response status code, or null when no response was recorded.",
+      "format": "int32",
+      "nullable": true
+    },
+    "errorMessage": {
+      "type": "string",
+      "description": "Safe summary of the recorded exception, or null when none was recorded. Webhook URLs and raw error text are omitted.",
+      "nullable": true
+    }
+  },
+  "description": "One Trigger execution with redacted diagnostics."
+}

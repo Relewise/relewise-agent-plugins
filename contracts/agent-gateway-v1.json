@@ -1008,6 +1008,75 @@
         }
       }
     },
+    "/api/v1/datasets/{datasetId}/entities/counts": {
+      "get": {
+        "tags": [
+          "Entities"
+        ],
+        "summary": "Gets entity counts",
+        "description": "Returns current counts of enabled Products, Variants, Product Categories, Content, Content Categories, and Brands. This operation is read-only.",
+        "operationId": "EntitiesGetEntityCounts",
+        "parameters": [
+          {
+            "name": "datasetId",
+            "in": "path",
+            "description": "Dataset ID that scopes the request. If unknown, use GET /api/v1/me to discover it. If ambiguous, ask the user. Do not guess. The supplied Personal Access Token or OAuth access token must allow access to this Dataset, and the Dataset Access Policy must allow the requested Agent Gateway operation.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntityCountsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "429": {
+            "description": "Too many requests."
+          },
+          "503": {
+            "description": "The external REST API is temporarily unavailable."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          }
+        }
+      }
+    },
     "/api/v1/datasets/{datasetId}/entities/products": {
       "get": {
         "tags": [
@@ -5089,6 +5158,246 @@
         }
       }
     },
+    "/api/v1/datasets/{datasetId}/triggers/logs": {
+      "get": {
+        "tags": [
+          "Triggers"
+        ],
+        "summary": "Lists Trigger executions",
+        "description": "Lists execution summaries, newest first, with cursors for older and newer pages. Use TriggersListConfigurations for Configuration IDs and TriggersGetLog for redacted diagnostics. Read-only.",
+        "operationId": "TriggersListLogs",
+        "parameters": [
+          {
+            "name": "fromDate",
+            "in": "query",
+            "description": "Inclusive UTC start date applied to execution creation timestamps. Dates are clamped to 2001-01-01 through today.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "description": "Inclusive UTC end date applied to execution creation timestamps. Dates are clamped to 2001-01-01 through today.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "configurationId",
+            "in": "query",
+            "description": "Optional Configuration ID from TriggersListConfigurations. Omit for all Triggers.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of executions to request, from 10 to 100. Defaults to 50.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "beforeLogId",
+            "in": "query",
+            "description": "Boundary Log ID for older executions, ordered by creation time then Log ID. Mutually exclusive with AfterLogId.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "afterLogId",
+            "in": "query",
+            "description": "Boundary Log ID for newer executions, ordered by creation time then Log ID. Mutually exclusive with BeforeLogId.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "datasetId",
+            "in": "path",
+            "description": "Dataset ID that scopes the request. If unknown, use GET /api/v1/me to discover it. If ambiguous, ask the user. Do not guess. The supplied Personal Access Token or OAuth access token must allow access to this Dataset, and the Dataset Access Policy must allow the requested Agent Gateway operation.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TriggerLogsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "429": {
+            "description": "Too many requests."
+          },
+          "503": {
+            "description": "The external REST API is temporarily unavailable."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{datasetId}/triggers/logs/{logId}": {
+      "get": {
+        "tags": [
+          "Triggers"
+        ],
+        "summary": "Gets one Trigger execution",
+        "description": "Read-only lookup by Log ID from TriggersListLogs. Returns redacted diagnostics when available. No webhook is sent.",
+        "operationId": "TriggersGetLog",
+        "parameters": [
+          {
+            "name": "logId",
+            "in": "path",
+            "description": "Log ID from TriggersListLogs.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "datasetId",
+            "in": "path",
+            "description": "Dataset ID that scopes the request. If unknown, use GET /api/v1/me to discover it. If ambiguous, ask the user. Do not guess. The supplied Personal Access Token or OAuth access token must allow access to this Dataset, and the Dataset Access Policy must allow the requested Agent Gateway operation.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TriggerLogResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "429": {
+            "description": "Too many requests."
+          },
+          "503": {
+            "description": "The external REST API is temporarily unavailable."
+          },
+          "500": {
+            "description": "An unexpected error occurred."
+          }
+        }
+      }
+    },
     "/api/v1/datasets/{datasetId}/administration/jobs": {
       "get": {
         "tags": [
@@ -8432,6 +8741,50 @@
         },
         "description": "Display Ad identity and lifecycle state."
       },
+      "EntityCountsResponse": {
+        "required": [
+          "products",
+          "variants",
+          "productCategories",
+          "content",
+          "contentCategories",
+          "brands"
+        ],
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "integer",
+            "description": "Number of enabled stored Products.",
+            "format": "int64"
+          },
+          "variants": {
+            "type": "integer",
+            "description": "Number of enabled stored Product Variants.",
+            "format": "int64"
+          },
+          "productCategories": {
+            "type": "integer",
+            "description": "Number of enabled stored Product Categories.",
+            "format": "int64"
+          },
+          "content": {
+            "type": "integer",
+            "description": "Number of enabled stored Content entities.",
+            "format": "int64"
+          },
+          "contentCategories": {
+            "type": "integer",
+            "description": "Number of enabled stored Content Categories.",
+            "format": "int64"
+          },
+          "brands": {
+            "type": "integer",
+            "description": "Number of enabled stored Brands.",
+            "format": "int64"
+          }
+        },
+        "description": "Current counts of enabled Products, Variants, Product Categories, Content, Content Categories, and Brands. Unavailable counts are reported as zero."
+      },
       "EntityDataValue": {
         "required": [
           "key",
@@ -8966,46 +9319,16 @@
             "description": "Execution summaries matching the requested filters."
           },
           "previousCursor": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "enum": [
-                  null
-                ],
-                "nullable": true
-              }
-            ],
+            "type": "integer",
             "description": "Pass as afterLogId to retrieve newer executions, or null when no newer page is available.",
             "format": "int32",
-            "nullable": true,
-            "type": "integer"
+            "nullable": true
           },
           "nextCursor": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "enum": [
-                  null
-                ],
-                "nullable": true
-              }
-            ],
+            "type": "integer",
             "description": "Pass as beforeLogId to retrieve older executions, or null when no older page is available.",
             "format": "int32",
-            "nullable": true,
-            "type": "integer"
+            "nullable": true
           }
         },
         "description": "A page of Job executions ordered by start time and Log ID descending."
@@ -9787,48 +10110,18 @@
           "pageNumber": {
             "maximum": 2147483647,
             "minimum": 1,
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "enum": [
-                  null
-                ],
-                "nullable": true
-              }
-            ],
+            "type": "integer",
             "description": "One-based page number. Defaults to 1 when pagination is omitted or this property is null.",
             "format": "uint32",
-            "nullable": true,
-            "type": "integer"
+            "nullable": true
           },
           "pageSize": {
             "maximum": 100,
             "minimum": 0,
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "enum": [
-                  null
-                ],
-                "nullable": true
-              }
-            ],
+            "type": "integer",
             "description": "Maximum number of items returned per page: 0 for totals only, or 1 through 100 for records. Defaults to 50 when pagination is omitted or this property is null.",
             "format": "uint32",
-            "nullable": true,
-            "type": "integer"
+            "nullable": true
           }
         },
         "description": "Controls which one-based page of a collection is returned."
@@ -12517,25 +12810,10 @@
             "nullable": true
           },
           "minimumLength": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "enum": [
-                  null
-                ],
-                "nullable": true
-              }
-            ],
+            "type": "integer",
             "description": "Optional minimum search-term length required for this condition.",
             "format": "int32",
-            "nullable": true,
-            "type": "integer"
+            "nullable": true
           },
           "negated": {
             "type": "boolean",
@@ -12750,25 +13028,10 @@
             "nullable": true
           },
           "minimumLength": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "enum": [
-                  null
-                ],
-                "nullable": true
-              }
-            ],
+            "type": "integer",
             "description": "Optional minimum search-term length required for this condition.",
             "format": "int32",
-            "nullable": true,
-            "type": "integer"
+            "nullable": true
           },
           "negated": {
             "type": "boolean",
@@ -13388,49 +13651,148 @@
         "type": "object",
         "properties": {
           "minimum": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "enum": [
-                  null
-                ],
-                "nullable": true
-              }
-            ],
+            "type": "integer",
             "description": "Inclusive minimum count; null means no lower bound.",
             "format": "int32",
-            "nullable": true,
-            "type": "integer"
+            "nullable": true
           },
           "maximum": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "enum": [
-                  null
-                ],
-                "nullable": true
-              }
-            ],
+            "type": "integer",
             "description": "Inclusive maximum count; null means no upper bound.",
             "format": "int32",
-            "nullable": true,
-            "type": "integer"
+            "nullable": true
           }
         },
         "description": "Inclusive bounds on an activity count."
+      },
+      "TriggerLogDetails": {
+        "required": [
+          "id",
+          "configurationId",
+          "created",
+          "outcome",
+          "httpStatusCode",
+          "errorMessage"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Execution Log ID for retrieving this run in the Dataset.",
+            "format": "int32"
+          },
+          "configurationId": {
+            "type": "string",
+            "description": "Configuration ID of the Trigger that fired.",
+            "format": "uuid"
+          },
+          "created": {
+            "type": "string",
+            "description": "UTC timestamp when the execution started.",
+            "format": "date-time"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "succeeded for an HTTP 2xx response, failed for other finished executions, or unfinished when no finish time was recorded."
+          },
+          "httpStatusCode": {
+            "type": "integer",
+            "description": "HTTP response status code, or null when no response was recorded.",
+            "format": "int32",
+            "nullable": true
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Safe summary of the recorded exception, or null when none was recorded. Webhook URLs and raw error text are omitted.",
+            "nullable": true
+          }
+        },
+        "description": "One Trigger execution with redacted diagnostics."
+      },
+      "TriggerLogResponse": {
+        "required": [
+          "log"
+        ],
+        "type": "object",
+        "properties": {
+          "log": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TriggerLogDetails"
+              }
+            ],
+            "description": "Execution details."
+          }
+        },
+        "description": "One Trigger execution."
+      },
+      "TriggerLogsResponse": {
+        "required": [
+          "logs",
+          "previousCursor",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "logs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TriggerLogSummary"
+            },
+            "description": "Execution summaries matching the requested filters."
+          },
+          "previousCursor": {
+            "type": "integer",
+            "description": "Pass as afterLogId to retrieve newer executions, or null when no newer page is available.",
+            "format": "int32",
+            "nullable": true
+          },
+          "nextCursor": {
+            "type": "integer",
+            "description": "Pass as beforeLogId to retrieve older executions, or null when no older page is available.",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "description": "A page of Trigger executions ordered by creation time and Log ID descending."
+      },
+      "TriggerLogSummary": {
+        "required": [
+          "id",
+          "configurationId",
+          "created",
+          "outcome",
+          "httpStatusCode"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Execution Log ID for retrieving this run in the Dataset.",
+            "format": "int32"
+          },
+          "configurationId": {
+            "type": "string",
+            "description": "Configuration ID of the Trigger that fired.",
+            "format": "uuid"
+          },
+          "created": {
+            "type": "string",
+            "description": "UTC timestamp when the execution started.",
+            "format": "date-time"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "succeeded for an HTTP 2xx response, failed for other finished executions, or unfinished when no finish time was recorded."
+          },
+          "httpStatusCode": {
+            "type": "integer",
+            "description": "HTTP response status code, or null when no response was recorded.",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "description": "One Trigger execution."
       },
       "TriggerTypeConfiguration": {
         "required": [

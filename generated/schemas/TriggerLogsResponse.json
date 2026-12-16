@@ -1,0 +1,30 @@
+{
+  "required": [
+    "logs",
+    "previousCursor",
+    "nextCursor"
+  ],
+  "type": "object",
+  "properties": {
+    "logs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/TriggerLogSummary"
+      },
+      "description": "Execution summaries matching the requested filters."
+    },
+    "previousCursor": {
+      "type": "integer",
+      "description": "Pass as afterLogId to retrieve newer executions, or null when no newer page is available.",
+      "format": "int32",
+      "nullable": true
+    },
+    "nextCursor": {
+      "type": "integer",
+      "description": "Pass as beforeLogId to retrieve older executions, or null when no older page is available.",
+      "format": "int32",
+      "nullable": true
+    }
+  },
+  "description": "A page of Trigger executions ordered by creation time and Log ID descending."
+}
