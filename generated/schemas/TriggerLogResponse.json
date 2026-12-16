@@ -1,0 +1,17 @@
+{
+  "required": [
+    "log"
+  ],
+  "type": "object",
+  "properties": {
+    "log": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/TriggerLogDetails"
+        }
+      ],
+      "description": "Execution details."
+    }
+  },
+  "description": "One Trigger execution."
+}

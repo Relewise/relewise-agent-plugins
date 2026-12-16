@@ -1,0 +1,44 @@
+{
+  "required": [
+    "products",
+    "variants",
+    "productCategories",
+    "content",
+    "contentCategories",
+    "brands"
+  ],
+  "type": "object",
+  "properties": {
+    "products": {
+      "type": "integer",
+      "description": "Number of enabled stored Products.",
+      "format": "int64"
+    },
+    "variants": {
+      "type": "integer",
+      "description": "Number of enabled stored Product Variants.",
+      "format": "int64"
+    },
+    "productCategories": {
+      "type": "integer",
+      "description": "Number of enabled stored Product Categories.",
+      "format": "int64"
+    },
+    "content": {
+      "type": "integer",
+      "description": "Number of enabled stored Content entities.",
+      "format": "int64"
+    },
+    "contentCategories": {
+      "type": "integer",
+      "description": "Number of enabled stored Content Categories.",
+      "format": "int64"
+    },
+    "brands": {
+      "type": "integer",
+      "description": "Number of enabled stored Brands.",
+      "format": "int64"
+    }
+  },
+  "description": "Current counts of enabled Products, Variants, Product Categories, Content, Content Categories, and Brands. Unavailable counts are reported as zero."
+}

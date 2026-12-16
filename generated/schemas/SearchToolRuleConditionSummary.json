@@ -19,25 +19,10 @@
       "nullable": true
     },
     "minimumLength": {
-      "pattern": "^-?(?:0|[1-9]\\d*)$",
-      "anyOf": [
-        {
-          "type": "integer"
-        },
-        {
-          "type": "string"
-        },
-        {
-          "enum": [
-            null
-          ],
-          "nullable": true
-        }
-      ],
+      "type": "integer",
       "description": "Optional minimum search-term length required for this condition.",
       "format": "int32",
-      "nullable": true,
-      "type": "integer"
+      "nullable": true
     },
     "negated": {
       "type": "boolean",

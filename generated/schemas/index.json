@@ -1,5 +1,5 @@
 {
-  "schemaCount": 215,
+  "schemaCount": 220,
   "schemas": [
     {
       "name": "AdvertiserDetails",
@@ -208,6 +208,10 @@
     {
       "name": "DisplayAdsResponse",
       "file": "DisplayAdsResponse.json"
+    },
+    {
+      "name": "EntityCountsResponse",
+      "file": "EntityCountsResponse.json"
     },
     {
       "name": "EntityDataValue",
@@ -788,6 +792,22 @@
     {
       "name": "TriggerCountRange",
       "file": "TriggerCountRange.json"
+    },
+    {
+      "name": "TriggerLogDetails",
+      "file": "TriggerLogDetails.json"
+    },
+    {
+      "name": "TriggerLogResponse",
+      "file": "TriggerLogResponse.json"
+    },
+    {
+      "name": "TriggerLogSummary",
+      "file": "TriggerLogSummary.json"
+    },
+    {
+      "name": "TriggerLogsResponse",
+      "file": "TriggerLogsResponse.json"
     },
     {
       "name": "TriggerTypeConfiguration",

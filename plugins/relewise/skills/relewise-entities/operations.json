@@ -3,6 +3,7 @@
     "EntitiesGetBrand",
     "EntitiesGetContent",
     "EntitiesGetContentCategory",
+    "EntitiesGetEntityCounts",
     "EntitiesGetProduct",
     "EntitiesGetProductCategory",
     "EntitiesGetProductVariant",

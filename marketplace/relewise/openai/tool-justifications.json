@@ -299,6 +299,16 @@
     "destructive": "Retrieves creative configuration and typed Data Values for one advertiser-owned Display Ad without replacing or deleting those records or changing their state.",
     "openWorld": "Retrieval is restricted to creative configuration and typed Data Values for one advertiser-owned Display Ad within the authenticated Relewise access scope. It does not crawl the public web or fetch an arbitrary URL."
   },
+  "get_entity_counts": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "readOnly": "Reads current enabled entity totals without changing any entities.",
+    "destructive": "Counting leaves stored entities and their enabled state intact.",
+    "openWorld": "Counts come only from the authorized Relewise Dataset."
+  },
   "get_job": {
     "annotations": {
       "readOnlyHint": true,
@@ -418,6 +428,16 @@
     "readOnly": "Retrieves one Trigger's typed criteria and scoped conditions, excluding delivery settings and credentials. It does not change the returned entities, configuration or measurements. It does not evaluate Triggers or send webhooks.",
     "destructive": "Retrieves one Trigger's typed criteria and scoped conditions, excluding delivery settings and credentials without replacing or deleting those records or changing their state.",
     "openWorld": "Retrieval is restricted to one Trigger's typed criteria and scoped conditions, excluding delivery settings and credentials within the authenticated Relewise access scope. It does not crawl the public web or fetch an arbitrary URL."
+  },
+  "get_trigger_log": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "readOnly": "Reads one recorded execution and its redacted diagnostic without retrying delivery.",
+    "destructive": "The execution record and Trigger configuration remain unchanged.",
+    "openWorld": "The lookup stays in the authorized Dataset and never contacts the webhook destination."
   },
   "list_advertisers": {
     "annotations": {
@@ -568,6 +588,16 @@
     "readOnly": "Retrieves a page of Trigger summaries and the Dataset-wide evaluation state. It does not change the returned entities, configuration or measurements. It does not evaluate Triggers or send webhooks.",
     "destructive": "Retrieves a page of Trigger summaries and the Dataset-wide evaluation state without replacing or deleting those records or changing their state.",
     "openWorld": "Retrieval is restricted to a page of Trigger summaries and the Dataset-wide evaluation state within the authenticated Relewise access scope. It does not crawl the public web or fetch an arbitrary URL."
+  },
+  "list_trigger_logs": {
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "readOnly": "Lists recorded executions by date and optional Trigger configuration without evaluating Triggers.",
+    "destructive": "Paging through logs does not edit or delete executions or configurations.",
+    "openWorld": "The query reads only the authorized Dataset’s logs and sends no webhooks."
   },
   "search_brands": {
     "annotations": {

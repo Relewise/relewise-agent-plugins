@@ -2,12 +2,21 @@
 name: relewise-triggers
 metadata:
   relewise-execution-skill: relewise-agent-gateway
-description: Inspect Relewise Trigger configurations. Use when a user wants to list Triggers, inspect their criteria, or understand whether Trigger evaluation is enabled.
+description: Inspect Relewise Trigger configurations and execution logs. Use to check criteria and enablement, find when a Trigger fired, or investigate a failed webhook delivery.
 ---
 
 # Relewise Triggers
 
 Before any Agent Gateway call, activate and follow the installed `relewise-agent-gateway` skill from this plugin. Pass it the selected REST operation ID and/or MCP tool plus validated parameters; do not resolve the CLI, choose a transport, or handle authentication in this domain skill. Discover and validate the intended Dataset before making a Triggers call. These operations are read-only and never evaluate a Trigger or send a webhook.
+
+## Investigate executions
+
+1. If the user supplies a Log ID, look it up directly in the selected Dataset. A null log means that execution was not found there.
+2. To find executions, list logs for an inclusive UTC date range. Resolve a named Trigger to its Configuration ID before filtering. Omit the filter for all Triggers.
+3. Results are newest first. Keep the dates and configuration filter fixed. Use `nextCursor` as `beforeLogId` for older results or `previousCursor` as `afterLogId` for newer ones. Use one direction at a time and stop at a null cursor.
+4. Report the Dataset, dates searched, any remaining pages, and the relevant Log IDs, Configuration IDs, UTC start times, outcomes and available HTTP statuses. For failures, retrieve the individual log and use only its redacted `errorMessage` when present.
+
+An HTTP 2xx response indicates success. An unfinished execution has no recorded finish time. A missing HTTP status means no response was recorded. Avoid guessing the cause or inferring that a Trigger never ran from an empty page, unavailable logs or current settings. Never request payloads, webhook URLs, raw exceptions or credentials, retry delivery, or change configuration during an investigation.
 
 ## Inspect configurations
 

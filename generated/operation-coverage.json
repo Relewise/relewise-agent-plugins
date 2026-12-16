@@ -1,6 +1,6 @@
 {
-  "operationCount": 71,
-  "coveredOperationCount": 71,
+  "operationCount": 74,
+  "coveredOperationCount": 74,
   "uncoveredOperationCount": 0,
   "coveragePercent": 100,
   "operations": [
@@ -186,6 +186,12 @@
     },
     {
       "operationId": "EntitiesGetContentCategory",
+      "skills": [
+        "relewise/skills/relewise-entities"
+      ]
+    },
+    {
+      "operationId": "EntitiesGetEntityCounts",
       "skills": [
         "relewise/skills/relewise-entities"
       ]
@@ -478,7 +484,19 @@
       ]
     },
     {
+      "operationId": "TriggersGetLog",
+      "skills": [
+        "relewise/skills/relewise-triggers"
+      ]
+    },
+    {
       "operationId": "TriggersListConfigurations",
+      "skills": [
+        "relewise/skills/relewise-triggers"
+      ]
+    },
+    {
+      "operationId": "TriggersListLogs",
       "skills": [
         "relewise/skills/relewise-triggers"
       ]

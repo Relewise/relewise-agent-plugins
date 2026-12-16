@@ -7704,6 +7704,82 @@
       ]
     },
     {
+      "name": "get_entity_counts",
+      "title": "Get Entity Counts",
+      "description": "Returns current counts of enabled Products, Variants, Product Categories, Content, Content Categories, and Brands. This tool is read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datasetId": {
+            "description": "Dataset ID to target. If unknown, use get_me to discover it. If ambiguous, ask the user. Do not guess.",
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "datasetId"
+        ]
+      },
+      "outputSchema": {
+        "description": "Current counts of enabled Products, Variants, Product Categories, Content, Content Categories, and Brands. Unavailable counts are reported as zero.",
+        "type": "object",
+        "properties": {
+          "counts": {
+            "description": "Current counts of enabled Products, Variants, Product Categories, Content, Content Categories, and Brands. Unavailable counts are reported as zero.",
+            "type": "object",
+            "properties": {
+              "products": {
+                "description": "Number of enabled stored Products.",
+                "type": "integer"
+              },
+              "variants": {
+                "description": "Number of enabled stored Product Variants.",
+                "type": "integer"
+              },
+              "productCategories": {
+                "description": "Number of enabled stored Product Categories.",
+                "type": "integer"
+              },
+              "content": {
+                "description": "Number of enabled stored Content entities.",
+                "type": "integer"
+              },
+              "contentCategories": {
+                "description": "Number of enabled stored Content Categories.",
+                "type": "integer"
+              },
+              "brands": {
+                "description": "Number of enabled stored Brands.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "products",
+              "variants",
+              "productCategories",
+              "content",
+              "contentCategories",
+              "brands"
+            ]
+          }
+        },
+        "required": [
+          "counts"
+        ]
+      },
+      "annotations": {
+        "title": "Get Entity Counts",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "area": "Entities",
+      "relatedRestOperationIds": [
+        "EntitiesGetEntityCounts"
+      ]
+    },
+    {
       "name": "get_job",
       "title": "Get Job",
       "description": "Reads one Dataset Job using a Job ID discovered with list_jobs. Read-only; never executes or changes a Job. Settings with gRPC- or httpRequest- prefixes are excluded case-insensitively; remaining custom configuration names and values are returned as stored. Execution logs are excluded. A null Job means it was not found in the Dataset.",
@@ -10607,6 +10683,97 @@
       ]
     },
     {
+      "name": "get_trigger_log",
+      "title": "Get Trigger Log",
+      "description": "Reads one Trigger execution by Log ID from list_trigger_logs. Includes redacted failure details when available. A null log means the execution was not found in this Dataset. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datasetId": {
+            "description": "Dataset ID to target. If unknown, use get_me to discover it. If ambiguous, ask the user. Do not guess.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "logId": {
+            "description": "Positive execution Log ID.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "datasetId",
+          "logId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "log": {
+            "description": "Execution details, or null when not found in the Dataset.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "errorMessage": {
+                "description": "Safe summary of the recorded exception, or null when none was recorded. Webhook URLs and raw error text are omitted.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "Execution Log ID for retrieving this run in the Dataset.",
+                "type": "integer"
+              },
+              "configurationId": {
+                "description": "Configuration ID of the Trigger that fired.",
+                "type": "string",
+                "format": "uuid"
+              },
+              "created": {
+                "description": "UTC timestamp when the execution started.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "outcome": {
+                "description": "succeeded for an HTTP 2xx response, failed for other finished executions, or unfinished when no finish time was recorded.",
+                "type": "string"
+              },
+              "httpStatusCode": {
+                "description": "HTTP response status code, or null when no response was recorded.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "errorMessage",
+              "id",
+              "configurationId",
+              "created",
+              "outcome",
+              "httpStatusCode"
+            ]
+          }
+        },
+        "required": [
+          "log"
+        ]
+      },
+      "annotations": {
+        "title": "Get Trigger Log",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "area": "Triggers",
+      "relatedRestOperationIds": [
+        "TriggersGetLog"
+      ]
+    },
+    {
       "name": "list_advertisers",
       "title": "List Advertisers",
       "description": "Lists one page of matching advertisers ordered by name ascending. Read-only. Use get_advertiser for configuration. Request subsequent pages using pagination.totalPages.",
@@ -13183,6 +13350,144 @@
       ]
     },
     {
+      "name": "list_trigger_logs",
+      "title": "List Trigger Logs",
+      "description": "Lists a page of Trigger executions, newest first. Keep filters unchanged when paging. Use get_trigger_log for redacted error details. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datasetId": {
+            "description": "Dataset ID to target. If unknown, use get_me to discover it. If ambiguous, ask the user. Do not guess.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "fromDate": {
+            "description": "Inclusive UTC start date for execution creation. Dates are clamped to 2001-01-01 through today.",
+            "type": "string",
+            "format": "date"
+          },
+          "toDate": {
+            "description": "Inclusive UTC end date for execution creation. Future dates are capped at today.",
+            "type": "string",
+            "format": "date"
+          },
+          "configurationId": {
+            "description": "Optional Configuration ID from list_trigger_configurations. Omit for all Triggers.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "pageSize": {
+            "description": "Number of executions to request, from 10 to 100. Defaults to 50.",
+            "type": "integer",
+            "default": 50
+          },
+          "beforeLogId": {
+            "description": "Boundary Log ID for older executions, ordered by creation time then Log ID. Mutually exclusive with AfterLogId.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "afterLogId": {
+            "description": "Boundary Log ID for newer executions, ordered by creation time then Log ID. Mutually exclusive with BeforeLogId.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "datasetId",
+          "fromDate",
+          "toDate"
+        ]
+      },
+      "outputSchema": {
+        "description": "A page of Trigger executions ordered by creation time and Log ID descending.",
+        "type": "object",
+        "properties": {
+          "logs": {
+            "description": "Execution summaries matching the requested filters.",
+            "type": "array",
+            "items": {
+              "description": "One Trigger execution.",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "description": "Execution Log ID for retrieving this run in the Dataset.",
+                  "type": "integer"
+                },
+                "configurationId": {
+                  "description": "Configuration ID of the Trigger that fired.",
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "created": {
+                  "description": "UTC timestamp when the execution started.",
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "outcome": {
+                  "description": "succeeded for an HTTP 2xx response, failed for other finished executions, or unfinished when no finish time was recorded.",
+                  "type": "string"
+                },
+                "httpStatusCode": {
+                  "description": "HTTP response status code, or null when no response was recorded.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "configurationId",
+                "created",
+                "outcome",
+                "httpStatusCode"
+              ]
+            }
+          },
+          "previousCursor": {
+            "description": "Pass as afterLogId to retrieve newer executions, or null when no newer page is available.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "nextCursor": {
+            "description": "Pass as beforeLogId to retrieve older executions, or null when no older page is available.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "logs",
+          "previousCursor",
+          "nextCursor"
+        ]
+      },
+      "annotations": {
+        "title": "List Trigger Logs",
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "area": "Triggers",
+      "relatedRestOperationIds": [
+        "TriggersListLogs"
+      ]
+    },
+    {
       "name": "search_brands",
       "title": "Search Brands",
       "description": "Searches Brands by Brand ID, display name, or Brand Data Value and returns up to 25 compact matches. Use fetch_brand_by_id for complete details when the Brand ID is known. This tool is read-only.",
@@ -13221,6 +13526,20 @@
             "default": 10,
             "minimum": 1,
             "maximum": 25
+          },
+          "status": {
+            "description": "Filter by All, Enabled, or Disabled. Overrides excludeDisabled when supplied. If omitted, excludeDisabled selects enabled entities (true, the default) or all entities (false).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "All",
+              "Enabled",
+              "Disabled",
+              null
+            ],
+            "default": null
           }
         },
         "required": [
@@ -13325,6 +13644,20 @@
             "default": 10,
             "minimum": 1,
             "maximum": 25
+          },
+          "status": {
+            "description": "Filter by All, Enabled, or Disabled. Overrides excludeDisabled when supplied. If omitted, excludeDisabled selects enabled entities (true, the default) or all entities (false).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "All",
+              "Enabled",
+              "Disabled",
+              null
+            ],
+            "default": null
           }
         },
         "required": [
@@ -13429,6 +13762,20 @@
             "default": 10,
             "minimum": 1,
             "maximum": 25
+          },
+          "status": {
+            "description": "Filter by All, Enabled, or Disabled. Overrides excludeDisabled when supplied. If omitted, excludeDisabled selects enabled entities (true, the default) or all entities (false).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "All",
+              "Enabled",
+              "Disabled",
+              null
+            ],
+            "default": null
           }
         },
         "required": [
@@ -13533,6 +13880,20 @@
             "default": 10,
             "minimum": 1,
             "maximum": 25
+          },
+          "status": {
+            "description": "Filter by All, Enabled, or Disabled. Overrides excludeDisabled when supplied. If omitted, excludeDisabled selects enabled entities (true, the default) or all entities (false).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "All",
+              "Enabled",
+              "Disabled",
+              null
+            ],
+            "default": null
           }
         },
         "required": [
@@ -13637,6 +13998,20 @@
             "default": 10,
             "minimum": 1,
             "maximum": 25
+          },
+          "status": {
+            "description": "Filter by All, Enabled, or Disabled. Overrides excludeDisabled when supplied. If omitted, excludeDisabled selects enabled entities (true, the default) or all entities (false).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "All",
+              "Enabled",
+              "Disabled",
+              null
+            ],
+            "default": null
           }
         },
         "required": [

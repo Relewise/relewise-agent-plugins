@@ -14,46 +14,16 @@
       "description": "Execution summaries matching the requested filters."
     },
     "previousCursor": {
-      "pattern": "^-?(?:0|[1-9]\\d*)$",
-      "anyOf": [
-        {
-          "type": "integer"
-        },
-        {
-          "type": "string"
-        },
-        {
-          "enum": [
-            null
-          ],
-          "nullable": true
-        }
-      ],
+      "type": "integer",
       "description": "Pass as afterLogId to retrieve newer executions, or null when no newer page is available.",
       "format": "int32",
-      "nullable": true,
-      "type": "integer"
+      "nullable": true
     },
     "nextCursor": {
-      "pattern": "^-?(?:0|[1-9]\\d*)$",
-      "anyOf": [
-        {
-          "type": "integer"
-        },
-        {
-          "type": "string"
-        },
-        {
-          "enum": [
-            null
-          ],
-          "nullable": true
-        }
-      ],
+      "type": "integer",
       "description": "Pass as beforeLogId to retrieve older executions, or null when no older page is available.",
       "format": "int32",
-      "nullable": true,
-      "type": "integer"
+      "nullable": true
     }
   },
   "description": "A page of Job executions ordered by start time and Log ID descending."

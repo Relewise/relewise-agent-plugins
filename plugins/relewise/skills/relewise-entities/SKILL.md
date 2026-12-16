@@ -2,12 +2,16 @@
 name: relewise-entities
 metadata:
   relewise-execution-skill: relewise-agent-gateway
-description: Find and inspect Relewise Products, Product Variants, Content, Brands, Product Categories, and Content Categories. Use when a user wants to locate entities or review their stored properties and Data Values.
+description: Find and inspect Relewise Products, Product Variants, Content, Brands, Product Categories, and Content Categories. Use to count enabled entities, locate entities or review their stored properties and Data Values.
 ---
 
 # Relewise Entities
 
 Before any Agent Gateway call, activate and follow the installed `relewise-agent-gateway` skill from this plugin. Pass it the selected REST operation ID and/or MCP tool plus validated parameters; do not resolve the CLI, choose a transport, or handle authentication in this domain skill. Discover and validate the intended Dataset before making an Entities call. These operations are read-only.
+
+## Count enabled entities
+
+Use the Dataset's entity counts for current totals by type. Unavailable counts are reported as zero, so a zero alone cannot confirm that a type is empty.
 
 ## Find an entity
 
@@ -16,7 +20,7 @@ Before any Agent Gateway call, activate and follow the installed `relewise-agent
 - A Product Variant requires both its parent Product ID and its Variant ID. Product search does not search Variant Data Values.
 - Product Category and Content Category searches return category entities, not the Products or Content assigned to them.
 
-Searches are bounded and default to excluding disabled entities. Use a language only when needed for multilingual matching, and preserve its case. Narrow an ambiguous search instead of presenting an undifferentiated result set.
+Searches are bounded and default to excluding disabled entities. Where the schema offers `status`, choose `Enabled`, `Disabled` or `All` and omit `excludeDisabled` because `status` takes precedence. Use a language only when needed for multilingual matching, and preserve its case. Narrow an ambiguous search instead of presenting an undifferentiated result set.
 
 ## Interpret entity data
 

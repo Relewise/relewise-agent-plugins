@@ -1,9 +1,9 @@
 {
   "source": "contracts/agent-gateway-v1.json",
-  "sourceSha256": "36e766635d7544566df952505dad3406d3ca9cf601dbd04af91e010947fa7564",
+  "sourceSha256": "537550c3a548c4046bc0984e38c96274ec420568fc6172427bc479848ccc776c",
   "openapi": "3.0.4",
   "apiVersion": "v1",
-  "operationCount": 71,
+  "operationCount": 74,
   "operations": [
     {
       "operationId": "AdministrationGetJob",
@@ -2213,6 +2213,75 @@
           "content": {
             "application/json": {
               "$ref": "#/components/schemas/ContentCategoryResponse"
+            }
+          }
+        },
+        "400": {
+          "description": "Bad Request",
+          "content": {
+            "application/problem+json": {
+              "$ref": "#/components/schemas/HttpValidationProblemDetails"
+            }
+          }
+        },
+        "401": {
+          "description": "Unauthorized.",
+          "content": {}
+        },
+        "403": {
+          "description": "Forbidden.",
+          "content": {}
+        },
+        "404": {
+          "description": "Not Found",
+          "content": {
+            "application/problem+json": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        },
+        "429": {
+          "description": "Too many requests.",
+          "content": {}
+        },
+        "500": {
+          "description": "An unexpected error occurred.",
+          "content": {}
+        },
+        "503": {
+          "description": "The external REST API is temporarily unavailable.",
+          "content": {}
+        }
+      }
+    },
+    {
+      "operationId": "EntitiesGetEntityCounts",
+      "method": "GET",
+      "path": "/api/v1/datasets/{datasetId}/entities/counts",
+      "tags": [
+        "Entities"
+      ],
+      "summary": "Gets entity counts",
+      "description": "Returns current counts of enabled Products, Variants, Product Categories, Content, Content Categories, and Brands. This operation is read-only.",
+      "pathParameters": [
+        {
+          "name": "datasetId",
+          "required": true,
+          "description": "Dataset ID that scopes the request. If unknown, use GET /api/v1/me to discover it. If ambiguous, ask the user. Do not guess. The supplied Personal Access Token or OAuth access token must allow access to this Dataset, and the Dataset Access Policy must allow the requested Agent Gateway operation.",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "queryParameters": [],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "content": {
+            "application/json": {
+              "$ref": "#/components/schemas/EntityCountsResponse"
             }
           }
         },
@@ -6486,6 +6555,93 @@
       }
     },
     {
+      "operationId": "TriggersGetLog",
+      "method": "GET",
+      "path": "/api/v1/datasets/{datasetId}/triggers/logs/{logId}",
+      "tags": [
+        "Triggers"
+      ],
+      "summary": "Gets one Trigger execution",
+      "description": "Read-only lookup by Log ID from TriggersListLogs. Returns redacted diagnostics when available. No webhook is sent.",
+      "pathParameters": [
+        {
+          "name": "logId",
+          "required": true,
+          "description": "Log ID from TriggersListLogs.",
+          "schema": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        {
+          "name": "datasetId",
+          "required": true,
+          "description": "Dataset ID that scopes the request. If unknown, use GET /api/v1/me to discover it. If ambiguous, ask the user. Do not guess. The supplied Personal Access Token or OAuth access token must allow access to this Dataset, and the Dataset Access Policy must allow the requested Agent Gateway operation.",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "queryParameters": [],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "content": {
+            "application/json": {
+              "$ref": "#/components/schemas/TriggerLogResponse"
+            }
+          }
+        },
+        "400": {
+          "description": "Bad Request",
+          "content": {
+            "application/problem+json": {
+              "$ref": "#/components/schemas/HttpValidationProblemDetails"
+            }
+          }
+        },
+        "401": {
+          "description": "Unauthorized.",
+          "content": {}
+        },
+        "403": {
+          "description": "Forbidden.",
+          "content": {}
+        },
+        "404": {
+          "description": "Not Found",
+          "content": {
+            "application/problem+json": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        },
+        "429": {
+          "description": "Too many requests.",
+          "content": {}
+        },
+        "500": {
+          "description": "An unexpected error occurred.",
+          "content": {}
+        },
+        "503": {
+          "description": "The external REST API is temporarily unavailable.",
+          "content": {}
+        }
+      }
+    },
+    {
       "operationId": "TriggersListConfigurations",
       "method": "GET",
       "path": "/api/v1/datasets/{datasetId}/triggers/configurations",
@@ -6554,6 +6710,157 @@
           "content": {
             "application/json": {
               "$ref": "#/components/schemas/TriggerConfigurationsResponse"
+            }
+          }
+        },
+        "400": {
+          "description": "Bad Request",
+          "content": {
+            "application/problem+json": {
+              "$ref": "#/components/schemas/HttpValidationProblemDetails"
+            }
+          }
+        },
+        "401": {
+          "description": "Unauthorized.",
+          "content": {}
+        },
+        "403": {
+          "description": "Forbidden.",
+          "content": {}
+        },
+        "404": {
+          "description": "Not Found",
+          "content": {
+            "application/problem+json": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        },
+        "429": {
+          "description": "Too many requests.",
+          "content": {}
+        },
+        "500": {
+          "description": "An unexpected error occurred.",
+          "content": {}
+        },
+        "503": {
+          "description": "The external REST API is temporarily unavailable.",
+          "content": {}
+        }
+      }
+    },
+    {
+      "operationId": "TriggersListLogs",
+      "method": "GET",
+      "path": "/api/v1/datasets/{datasetId}/triggers/logs",
+      "tags": [
+        "Triggers"
+      ],
+      "summary": "Lists Trigger executions",
+      "description": "Lists execution summaries, newest first, with cursors for older and newer pages. Use TriggersListConfigurations for Configuration IDs and TriggersGetLog for redacted diagnostics. Read-only.",
+      "pathParameters": [
+        {
+          "name": "datasetId",
+          "required": true,
+          "description": "Dataset ID that scopes the request. If unknown, use GET /api/v1/me to discover it. If ambiguous, ask the user. Do not guess. The supplied Personal Access Token or OAuth access token must allow access to this Dataset, and the Dataset Access Policy must allow the requested Agent Gateway operation.",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "queryParameters": [
+        {
+          "name": "fromDate",
+          "required": true,
+          "description": "Inclusive UTC start date applied to execution creation timestamps. Dates are clamped to 2001-01-01 through today.",
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "toDate",
+          "required": true,
+          "description": "Inclusive UTC end date applied to execution creation timestamps. Dates are clamped to 2001-01-01 through today.",
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "configurationId",
+          "required": false,
+          "description": "Optional Configuration ID from TriggersListConfigurations. Omit for all Triggers.",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "pageSize",
+          "required": false,
+          "description": "Number of executions to request, from 10 to 100. Defaults to 50.",
+          "schema": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        {
+          "name": "beforeLogId",
+          "required": false,
+          "description": "Boundary Log ID for older executions, ordered by creation time then Log ID. Mutually exclusive with AfterLogId.",
+          "schema": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        {
+          "name": "afterLogId",
+          "required": false,
+          "description": "Boundary Log ID for newer executions, ordered by creation time then Log ID. Mutually exclusive with BeforeLogId.",
+          "schema": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "int32",
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "content": {
+            "application/json": {
+              "$ref": "#/components/schemas/TriggerLogsResponse"
             }
           }
         },
